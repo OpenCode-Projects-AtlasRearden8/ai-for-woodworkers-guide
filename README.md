@@ -45,10 +45,10 @@ less docs/07-ai-assist.md
 
 ## Tests
 
-Run all offline tests (Node.js built-in test runner, no dependencies):
+Run all offline tests (Node.js built-in test runner, no dependencies, no installs):
 
 ```bash
-node --test tests/
+npm test   # -> node --test
 ```
 
 Tests verify:
@@ -56,6 +56,18 @@ Tests verify:
 - All HTML pages exist and internal links resolve to real local files
 - The cut-list optimizer logic produces correct placements
 - README contains a Usage section with copy-paste commands
+
+## AI assistance (the "AI" part)
+
+This guide pairs woodworking tasks with plain-English AI helpers you can ask your own LLM:
+
+- **Project planning:** describe your stock and parts; an AI draft cuts list, joinery, finish schedule, safety checklist.
+- **Cut optimization:** paste inventory + required lengths; get a layout that minimizes waste.
+- **Finish selection:** pick oil/polyurethane/shellac based on project type.
+- **Safety checklists:** print pre-start / in-process / end-of-session lists.
+- **Local-first:** everything runs offline; no cloud calls unless you explicitly enable them.
+
+Never share personal data or API keys with any AI tool. Never rely on AI for structural strength ratings — consult code-checked references when a joint must hold heavy loads.
 
 ## Project Structure
 
