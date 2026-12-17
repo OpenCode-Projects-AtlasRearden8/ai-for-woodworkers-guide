@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finish Selector</title>
+<style>
+body {font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6;}
+select, button {padding: 0.5rem; font-size: 1rem;}
+table {width: 100%; border-collapse: collapse; margin: 1rem 0;}
+th, td {border: 1px solid #ddd; padding: 0.5rem; text-align: left;}
+th {background: #f4f4f4;}
+</style>
+</head>
+<body>
+<h1>Finish Selector</h1>
+<p>Choose a project type to see a recommended finish and a starter schedule. Full details in <a href="../docs/04-finishes.md">docs/04-finishes.md</a>.</p>
+<select id="projectType">
+<option value="">-- Select project type --</option>
+<option value="furniture">Indoor furniture (shelves, bookcases)</option>
+<option value="table">High-wear table/desk surface</option>
+<option value="decorative">Decorative box or small project</option>
+<option value="food">Kids' toys / food-contact surfaces</option>
+</select>
+<button onclick="showSchedule()">Get Schedule</button>
+<div id="result" style="margin-top: 1rem;"></div>
+<h2>Finish Comparison</h2>
+<table>
+<thead><tr><th>Finish</th><th>Best for</th><th>Drying</th><th>Pros</th><th>Cons</th></tr></thead>
+<tbody>
+<tr><td>Tung / Linseed oil</td><td>Furniture, shelves</td><td>8-24 h/coat</td><td>Easy, penetrates</td><td>Reapply yearly</td></tr>
+<tr><td>Polyurethane</td><td>Tables, high wear</td><td>4-24 h/coat</td><td>Durable, water-resistant</td><td>Yellows over time</td></tr>
+<tr><td>Shellac</td><td>Indoor, low wear</td><td>30 min - 2 h</td><td>Fast, non-toxic</td><td>Soft, scratches easily</td></tr>
+<tr><td>Wax / beeswax</td><td>Decorative boxes</td><td>Minutes</td><td>Simple, non-toxic</td><td>Least protection</td></tr>
+</tbody>
+</table>
+<script>
+function showSchedule() {
+  var type = document.getElementById('projectType').value;
+  var html = '';
+  if (type === 'furniture') {
+    html = '<h3>Tung Oil Schedule (3 coats)</h3><ol>' +
+      '<li>Sand all parts to 180 grit</li><li>Wipe clean</li><li>Coat 1: tung oil, wait 12 h</li><li>Light sand 220 grit</li><li>Coat 2: tung oil, wait 12 h</li><li>Light sand 220 grit</li><li>Coat 3: tung oil, wait 24 h</li><li>Install hardware</li></ol>';
+  } else if (type === 'table') {
+    html = '<h3>Polyurethane Schedule (3 coats)</h3><ol>' +
+      '<li>Sand to 180 grit, wipe</li><li>Coat 1: polyurethane, wait 4 h</li><li>Light sand 220 grit</li><li>Coat 2: polyurethane, wait 4 h</li><li>Light sand 220 grit</li><li>Coat 3: polyurethane, wait 24 h before use</li></ol>';
+  } else if (type === 'decorative') {
+    html = '<h3>Shellac Schedule (2 coats)</h3><ol>' +
+      '<li>Sand to 180 grit, wipe</li><li>Coat 1: shellac, wait 1 h</li><li>Light sand 320 grit</li><li>Coat 2: shellac, wait 2 h</li></ol>';
+  } else if (type === 'food') {
+    html = '<h3>Food-Safe Mineral Oil / Shellac</h3><ol>' +
+      '<li>Sand to 180 grit, wipe</li><li>Mineral oil: flood surface, wait 30 min, wipe excess; repeat 3x</li><li>Or shellac (food-safe grade): 2 coats as above</li></ol>';
+  }
+  document.getElementById('result').innerHTML = html;
+}
+</script>
+<p><a href="index.html">Back to home</a></p>
+</body>
+</html>

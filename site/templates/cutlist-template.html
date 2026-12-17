@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cut List Template</title>
+<style>
+@page {margin: 1in;}
+body {font-family: system-ui, sans-serif; max-width: 7.5in; margin: 0 auto; padding: 0.5in; font-size: 11pt;}
+table {width: 100%; border-collapse: collapse; margin: 0.5rem 0;}
+th, td {border: 1px solid #333; padding: 0.3rem; text-align: left;}
+th {background: #eee;}
+.print-only {display: none;}
+@media print {.print-only {display: block;} .no-print {display: none;} button {display: none;}}
+</style>
+</head>
+<body>
+<h1>Cut List Template</h1>
+<p class="no-print">Fill in your project details, then print (Ctrl+P) for the shop.</p>
+<h2>Project: ___________________________  Date: ____________</h2>
+<h3>Stock Inventory</h3>
+<table>
+<thead><tr><th>Board</th><th>Length (in)</th><th>Qty</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>__________________</td><td>____</td><td>__</td><td>__________________</td></tr>
+<tr><td>__________________</td><td>____</td><td>__</td><td>__________________</td></tr>
+<tr><td>__________________</td><td>____</td><td>__</td><td>__________________</td></tr>
+<tr><td>__________________</td><td>____</td><td>__</td><td>__________________</td></tr>
+</tbody>
+</table>
+<h3>Parts Required</h3>
+<table>
+<thead><tr><th>Part</th><th>Qty</th><th>Length (in)</th><th>Width (in)</th><th>Thickness</th><th>From Stock #</th></tr></thead>
+<tbody>
+<tr><td>__________________</td><td>__</td><td>____</td><td>____</td><td>_____</td><td>___</td></tr>
+<tr><td>__________________</td><td>__</td><td>____</td><td>____</td><td>_____</td><td>___</td></tr>
+<tr><td>__________________</td><td>__</td><td>____</td><td>____</td><td>_____</td><td>___</td></tr>
+<tr><td>__________________</td><td>__</td><td>____</td><td>____</td><td>_____</td><td>___</td></tr>
+<tr><td>__________________</td><td>__</td><td>____</td><td>____</td><td>_____</td><td>___</td></tr>
+<tr><td>__________________</td><td>__</td><td>____</td><td>____</td><td>_____</td><td>___</td></tr>
+<tr><td>__________________</td><td>__</td><td>____</td><td>____</td><td>_____</td><td>___</td></tr>
+<tr><td>__________________</td><td>__</td><td>____</td><td>____</td><td>_____</td><td>___</td></tr>
+</tbody>
+</table>
+<h3>Optimized Cut Layout</h3>
+<table>
+<thead><tr><th>Board #</th><th>Cut Sequence (lengths in inches)</th><th>Leftover</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>________________________________</td><td>____</td></tr>
+<tr><td>2</td><td>________________________________</td><td>____</td></tr>
+<tr><td>3</td><td>________________________________</td><td>____</td></tr>
+</tbody>
+</table>
+<p class="print-only">Printed from AI for Woodworkers Guide — Copyright (c) 2026 Asdale Dynamics, LLC</p>
+<button class="no-print" onclick="window.print()">Print This Template</button>
+</body>
+</html>

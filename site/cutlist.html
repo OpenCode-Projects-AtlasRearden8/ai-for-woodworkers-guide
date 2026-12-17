@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cut List Optimizer</title>
+<style>
+body {font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6;}
+textarea, input {width: 100%; padding: 0.5rem; font-family: monospace; box-sizing: border-box; margin: 0.25rem 0 1rem 0;}
+button {padding: 0.6rem 1.2rem; font-size: 1rem; cursor: pointer;}
+pre {background: #f4f4f4; padding: 1rem; border-radius: 6px; overflow-x: auto;}
+h2 {margin-top: 2rem;}
+.error {color: #a00;}
+</style>
+</head>
+<body>
+<h1>Cut List Optimizer</h1>
+<p>Enter your stock (boards available, lengths in inches) and parts (required lengths in inches). Click Optimize to see a layout that minimizes waste. This runs entirely in your browser; nothing leaves your machine.</p>
+<h2>Stock (one length per line, in inches)</h2>
+<textarea id="stock" rows="5">96
+96
+96</textarea>
+<h2>Parts (one per line: length inches, quantity, label)</h2>
+<textarea id="parts" rows="8">36 2 side panels
+36 1 top shelf
+24 1 bottom shelf
+36 3 fixed shelves</textarea>
+<button onclick="optimize()">Optimize</button>
+<p id="error" class="error"></p>
+<h2>Result</h2>
+<pre id="output">Optimized layout appears here.</pre>
+<script>
+function parseStock(text) {
+  return text.split(/\n+/).map(function (l) { return parseFloat(l.trim()); }).filter(function (n) { return n > 0; });
+}
+function parseParts(text) {
+  var parts = [];
+  text.split(/\n+/).forEach(function (line) {
+    if (!line.trim()) return;
+    var m = line.match(/^(\d+(?:\.\d+)?)\s+(\d+)\s+(.*)$/);
+    if (!m) throw new Error('Bad part line: ' + line);
+    var len = parseFloat(m[1]);
+    var qty = parseInt(m[2], 10);
+    var label = m[3].trim();
+    for (var i = 0; i < qty; i++) parts.push({ len: len, label: label });
+  });
+  return parts;
+}
+function optimize() {
+  var errEl = document.getElementById('error');
+  errEl.textContent = '';
+  try {
+    var stock = parseStock(document.getElementById('stock').value);
+    var parts = parseParts(document.getElementById('parts').value);
+    if (stock.length === 0 || parts.length === 0) throw new Error('Enter at least one board and one part.');
+    parts.sort(function (a, b) { return b.len - a.len; });
+    var boards = stock.map(function (s, i) { return { id: i + 1, len: s, cuts: [], used: 0 }; });
+    var unplaced = [];
+    parts.forEach(function (p) {
+      var candidates = boards.filter(function (b) { return b.len - b.used >= p.len; });
+      if (candidates.length === 0) { unplaced.push(p); return; }
+      candidates.sort(function (a, b) { return (a.len - a.used) - (b.len - b.used); });
+      var best = candidates[0];
+      best.cuts.push(p);
+      best.used += p.len;
+    });
+    var lines = ['Cut List:', ''];
+    boards.forEach(function (b) {
+      if (b.cuts.length === 0) return;
+      lines.push('Board ' + b.id + ' (' + b.len + '"):');
+      b.cuts.forEach(function (c) { lines.push('  cut ' + c.len + '" - ' + c.label); });
+      lines.push('  leftover: ' + (b.len - b.used).toFixed(2) + '"');
+      lines.push('');
+    });
+    var totalUsed = boards.reduce(function (s, b) { return s + b.used; }, 0);
+    var totalStock = stock.reduce(function (s, n) { return s + n; }, 0);
+    lines.push('Total stock: ' + totalStock + '"');
+    lines.push('Total used: ' + totalUsed.toFixed(2) + '"');
+    lines.push('Waste: ' + (totalStock - totalUsed).toFixed(2) + '" (' + (((totalStock - totalUsed) / totalStock) * 100).toFixed(1) + '%)');
+    if (unplaced.length > 0) {
+      lines.push('');
+      lines.push('UNPLACED (not enough stock):');
+      unplaced.forEach(function (p) { lines.push('  ' + p.len + '" - ' + p.label); });
+    }
+    document.getElementById('output').textContent = lines.join('\n');
+  } catch (e) {
+    errEl.textContent = e.message;
+  }
+}
+</script>
+<p><a href="index.html">Back to home</a></p>
+</body>
+</html>
